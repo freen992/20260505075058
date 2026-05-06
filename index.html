@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无足鸟电竞</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="container">
+    <div class="header">
+        <h1 class="title glitch" data-text="无足鸟电竞">无足鸟电竞</h1>
+        <p class="subtitle">专注你的体验</p>
+    </div>
+
+    <div class="card-container">
+        <div class="card" onclick="enterGame('martin')" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-icon">🎭</div>
+            <div class="card-name">百变马丁</div>
+            <div class="card-desc">角色扮演 · 随机变身</div>
+        </div>
+
+        <div class="card" onclick="enterGame('monopoly')" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-icon">🏘️</div>
+            <div class="card-name">大富翁</div>
+            <div class="card-desc">策略经营 · 玩转地产</div>
+        </div>
+
+        <div class="card" onclick="enterGame('bingo')" data-tilt>
+            <div class="card-glow"></div>
+            <div class="card-icon">🎯</div>
+            <div class="card-name">BINGO</div>
+            <div class="card-desc">经典连线 · 速度比拼</div>
+        </div>
+    </div>
+</div>
+
+<!-- 管理员登录弹窗 -->
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>管理员验证</h2>
+        </div>
+        <div class="modal-body">
+            <input type="password" id="adminPwd" placeholder="输入管理员密码" autocomplete="off">
+            <button class="btn-primary" onclick="submitAdmin()">确认创建房间</button>
+        </div>
+    </div>
+</div>
+
+<!-- 加入房间弹窗 -->
+<div id="joinModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-close" onclick="closeJoinModal()">&times;</span>
+            <h2>加入房间</h2>
+        </div>
+        <div class="modal-body">
+            <input type="text" id="roomIdInput" placeholder="输入房间号" autocomplete="off">
+            <button class="btn-primary" onclick="submitJoin()">加入</button>
+        </div>
+    </div>
+</div>
+
+<!-- 身份选择弹窗 -->
+<div id="roleModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-close" onclick="closeRoleModal()">&times;</span>
+            <h2>选择身份</h2>
+        </div>
+        <div class="modal-body role-select">
+            <button class="btn-role btn-admin" onclick="selectAdmin()">
+                <span class="role-icon">👑</span>
+                <span>我是管理员</span>
+                <span class="role-tip">创建房间</span>
+            </button>
+            <button class="btn-role btn-player" onclick="selectPlayer()">
+                <span class="role-icon">🎮</span>
+                <span>我是玩家</span>
+                <span class="role-tip">加入房间</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

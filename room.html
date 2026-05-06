@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无足鸟电竞 - 房间</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="room-layout">
+    <!-- 顶部栏 -->
+    <div class="room-header">
+        <div class="room-info">
+            <span class="room-badge">房间</span>
+            <span class="room-id" id="roomIdDisplay">---</span>
+        </div>
+        <div class="room-game-name" id="gameNameDisplay">---</div>
+        <div class="room-online">
+            <span class="online-dot"></span>
+            <span>在线：<span id="onlineCount">0</span>人</span>
+        </div>
+        <button class="btn-exit" onclick="exitRoom()">退出房间</button>
+    </div>
+
+    <!-- 主体区域 -->
+    <div class="room-body">
+        <!-- 玩家区域（侧边） -->
+        <div class="players-panel">
+            <div class="panel-title">👥 玩家列表</div>
+            <div id="playerList" class="player-list">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+
+        <!-- 游戏区域 -->
+        <div class="game-area">
+            <div class="game-placeholder" id="gameContent">
+                <div class="game-loading">
+                    <div class="spinner"></div>
+                    <p>等待游戏开始...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 操作区域（底部） -->
+    <div class="room-footer">
+        <div class="chat-area">
+            <input type="text" id="chatInput" placeholder="发送消息..." autocomplete="off">
+            <button class="btn-send" onclick="sendMessage()">发送</button>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-action" id="btnReady" onclick="toggleReady()">准备</button>
+            <button class="btn-action btn-start" id="btnStart" onclick="startGame()" style="display:none">开始游戏</button>
+        </div>
+    </div>
+</div>
+
+<!-- 聊天消息容器 -->
+<div id="chatMessages" class="chat-messages"></div>
+
+<script type="module" src="room.js"></script>
+</body>
+</html>
